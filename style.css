@@ -80,7 +80,7 @@ body{
     grid-template-rows: auto 1fr auto;
 }
 
-header{
+body > header{
     /* text-align: center; */
     padding: var(--bar-pad-vert) var(--bar-pad-horiz) var(--bar-pad-vert) var(--bar-pad-horiz);
     
@@ -115,6 +115,87 @@ main {
     padding-bottom: 1rem;
     min-width: 0;
 }
+
+main img {
+    max-width: 100%;
+    height: auto;
+}
+
+.destination-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.destination-photo {
+    flex: 1 1 20rem;
+    max-width: min(100%, 600px);
+    border-radius: 0.5rem;
+}
+
+#conditions {
+    flex: 1 1 16rem;
+}
+
+#conditions .section-header {
+    margin: 0 0 0.75rem 0;
+    padding: 0.5rem 1rem;
+    background-color: var(--bar-bg-color);
+    border: 1px solid var(--bar-bd-color);
+    border-radius: 0.5rem;
+}
+
+destination-weather {
+    --dw-bg: color-mix(in srgb, var(--page-bg-color) 70%, var(--bar-bg-color));
+    --dw-border: var(--bar-bd-color);
+    --dw-error: var(--error-color);
+
+    display: block;
+    background-color: var(--dw-bg);
+    border: 1px solid var(--dw-border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.dw-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.dw-description {
+    margin: 0.25rem 0 0.75rem 0;
+    font-weight: bold;
+}
+
+.dw-status {
+    margin: 0.75rem 0 0 0;
+    min-height: 1.3em;
+    font-size: 0.85rem;
+}
+
+.dw-status.loading {
+    font-style: italic;
+}
+
+.dw-status.error {
+    color: var(--dw-error);
+    font-weight: bold;
+}
+
+.dw-readings {
+    display: grid;
+    grid-template-columns: max-content auto;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    margin: 0;
+}
+
+.dw-readings dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
 
 footer{
     background-color: var(--bar-bg-color);
@@ -228,22 +309,7 @@ h2 {
     
 }
 
-.demo-card{
-    border: solid;
-    border-color: var(--bar-bd-color);
-    border-radius: 0.5rem;
-    margin-bottom: 4rem;
-    padding-bottom: 2rem;
-    text-align: center;
-    
-}
 
-.demo-card svg {
-    display: block;
-    margin: 0 auto;
-    max-width: 100%;
-    height: auto;
-}
 
 
 fieldset {
@@ -745,3 +811,13 @@ random-dog-generator p.error{
 /* ::view-transition-group(root) {
   animation-duration: 0.5s;
 } */
+
+
+/* Project cards. Moved here from an inline <style> block in projects.html
+   so the rule lives with the rest of the site-wide styles. */
+project-card {
+    display: block;
+    border: 1px solid var(--control-bd-color, #333);
+    padding: 1em;
+    margin-bottom: 1em;
+}

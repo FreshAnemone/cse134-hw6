@@ -1,0 +1,5 @@
+{
+  "layout": "destination.njk",
+  "tags": "destinations",
+  "permalink": "/destinations/{{ page.fileSlug }}/index.html"
+}

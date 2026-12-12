@@ -1,0 +1,60 @@
+---
+layout: base.njk
+title: Experiments
+scripts:
+  - /dog-gen.js
+  - /form.js
+---
+
+<h1>Web Experiments</h1>
+
+<h2>Contact Form With JS</h2>
+
+<form action="https://httpbin.org/post" method="post">
+    <fieldset>
+        <legend>Send me a Message</legend>
+
+        <p>All fields are required.</p>
+        <p>Names can be up to 100 characters, and
+        comments must be (10 - 1,000) characters.</p>
+        <p>A solid green outline means the input is valid. A red dashed outline means it needs fixing.</p>
+
+        <form-field>
+            <label for="name">Name (Required)</label><br>
+            <input id="name" type="text" name="name" autocomplete="name" minlength="1" maxlength="100" required aria-describedby="name-error-area">
+            <div id="name-error-area" aria-live="polite"></div>
+            <br>
+        </form-field>
+
+        <form-field>
+            <label for="email">Email (Required)</label><br>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error-area">
+            <div id="email-error-area" aria-live="polite"></div>
+            <br>
+        </form-field>
+
+        <form-field>
+            <label for="comments">Comments (Required)</label><br>
+            <textarea id="comments" name="comments" rows="5" minlength="10" maxlength="1000" required aria-describedby="char-count-area comments-error-area"></textarea>
+            <div id="char-count-area" hidden></div>
+            <div id="comments-error-area" aria-live="polite"></div>
+            <br>
+        </form-field>
+
+        <input type="hidden" name="possible_bot" value="true"/>
+
+        <button type="submit">Send</button>
+
+        <input type="hidden" name="form-errors" id="form-errors">
+
+    </fieldset>
+</form>
+
+<section id="dog-section">
+    <div class="section-header">
+        <h2>Random Dog Generator (Part 2 With API)</h2>
+        <button hidden>Collapse</button>
+    </div>
+    <random-dog-generator placeholder="{{ '/assets/dog.gif' | url }}"></random-dog-generator>
+    <noscript><p>Enable JavaScript to load live data for this widget.</p></noscript>
+</section>

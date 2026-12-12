@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Big Bear Lake | Noah's Website</title>
+
+        <link rel="icon" href="/cse134-hw6/assets/favicon.ico"/>
+        <link rel="stylesheet" href="/cse134-hw6/style.css"/>
+        <script src="/cse134-hw6/theme.js"></script>
+        <script src="/cse134-hw6/destination-weather.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="/cse134-hw6/">
+                    <img src="/cse134-hw6/assets/nt.png" alt="Home" width="48" height="48">
+                </a>
+                <ul>
+                    <li><a href="/cse134-hw6/destinations/" aria-current="page">Destinations</a></li>
+                    <li><a href="/cse134-hw6/experiments/">Experiments</a></li>
+                    <li><a href="/cse134-hw6/about/">About Me</a></li>
+                    <li><a href="/cse134-hw6/contact/">Contact Me</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <noscript>
+                <p>This site's content and navigation work without JavaScript.</p>
+            </noscript>
+
+            <p><a href="/cse134-hw6/destinations/">&larr; All destinations</a></p>
+            
+            <h1>Big Bear Lake</h1>
+            
+            <div class="destination-top">
+                <img class="destination-photo" src="/cse134-hw6/assets/photos/big_bear.jpg" alt="Big Bear Lake" width="800" height="600">
+            
+                <section id="conditions">
+                    <header class="section-header">
+                        <h2>Conditions right now</h2>
+                        <button type="button" id="unit-toggle" hidden>Show °C</button>
+                    </header>
+            
+                    <destination-weather latitude="34.2439" longitude="-116.9114" units="fahrenheit">
+                        <p>
+                            Live conditions need JavaScript.
+                            <a href="https://forecast.weather.gov/MapClick.php?lat=34.2439&amp;lon=-116.9114">See the forecast for Big Bear Lake</a>.
+                        </p>
+                    </destination-weather>
+                </section>
+            </div>
+            
+            <p>Big Bear is only about three hours from San Diego, so I have gone up a few
+            weekends to ski. Being able to leave in the morning and still get a full day in
+            is most of why I keep going back.</p>
+            
+            
+            <p><a href="/cse134-hw6/destinations/">&larr; Back to all destinations</a></p>
+        </main>
+
+        <footer>
+            <footer-text>
+                <p>Website made by Noah Terrell</p>
+                <p>nterrell@ucsd.edu</p>
+            </footer-text>
+
+            <button type="button" id="theme-toggle" hidden>Dark theme</button>
+        </footer>
+
+    </body>
+</html>

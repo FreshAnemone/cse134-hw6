@@ -1,0 +1,32 @@
+---
+layout: base.njk
+scripts:
+  - /destination-weather.js
+---
+{# Shared template for every file in destinations/ #}
+
+<p><a href="{{ '/destinations/' | url }}">&larr; All destinations</a></p>
+
+<h1>{{ title }}</h1>
+
+<div class="destination-top">
+    <img class="destination-photo" src="{{ photo | url }}" alt="{{ photoAlt }}" width="800" height="600">
+
+    <section id="conditions">
+        <header class="section-header">
+            <h2>Conditions right now</h2>
+            <button type="button" id="unit-toggle" hidden>Show °C</button>
+        </header>
+
+        <destination-weather latitude="{{ latitude }}" longitude="{{ longitude }}" units="fahrenheit">
+            <p>
+                Live conditions need JavaScript.
+                <a href="https://forecast.weather.gov/MapClick.php?lat={{ latitude }}&amp;lon={{ longitude }}">See the forecast for {{ title }}</a>.
+            </p>
+        </destination-weather>
+    </section>
+</div>
+
+{{ content | safe }}
+
+<p><a href="{{ '/destinations/' | url }}">&larr; Back to all destinations</a></p>

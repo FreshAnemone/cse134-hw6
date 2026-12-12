@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Destinations
+---
+{# The collection index. Builds to /destinations/, while the files in the
+   destinations/ folder build to /destinations/<name>/. #}
+
+<h1>Destinations</h1>
+
+<ul class="destination-index">
+    {% for entry in collections.destinations %}
+        <li>
+            <h2><a href="{{ entry.url | url }}">{{ entry.data.title }}</a></h2>
+            <p>{{ entry.data.summary }}</p>
+        </li>
+    {% endfor %}
+</ul>

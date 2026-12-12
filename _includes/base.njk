@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ title }} | Noah's Website</title>
+
+        <link rel="icon" href="{{ '/assets/favicon.ico' | url }}"/>
+        <link rel="stylesheet" href="{{ '/style.css' | url }}"/>
+        <script src="{{ '/theme.js' | url }}"></script>
+        {%- for script in scripts %}
+        <script src="{{ script | url }}" defer></script>
+        {%- endfor %}
+    </head>
+    <body>
+{% include "header.njk" %}
+        <main>
+            <noscript>
+                <p>This site's content and navigation work without JavaScript.</p>
+            </noscript>
+
+            {{ content | trim | indent(12) | safe }}
+        </main>
+
+{% include "footer.njk" %}
+    </body>
+</html>

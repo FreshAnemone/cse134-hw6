@@ -3,116 +3,96 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-        <!-- "title" comes from each page's front matter. -->
         <title>Experiments | Noah's Website</title>
 
-        <!-- The "url" filter adds the pathPrefix from eleventy.config.js,
-             so these work locally and in the /cse134-hw6/ subfolder. -->
         <link rel="icon" href="/cse134-hw6/assets/favicon.ico"/>
         <link rel="stylesheet" href="/cse134-hw6/style.css"/>
         <script src="/cse134-hw6/theme.js"></script>
-
-        <!-- Pages that need extra scripts list them in their front matter. -->
-        
-            <script src="/cse134-hw6/dog-gen.js" defer></script>
-        
-            <script src="/cse134-hw6/form.js" defer></script>
-        
+        <script src="/cse134-hw6/dog-gen.js" defer></script>
+        <script src="/cse134-hw6/form.js" defer></script>
     </head>
     <body>
-        <!-- Site header and navigation, shared by every page through base.njk.
-     Adding a link here adds it to all pages on the next build.
-
-     page.url does NOT include the pathPrefix, so the comparisons below
-     stay as plain "/about/" even though the links get the prefix added. -->
-<header>
-    <nav>
-        <a href="/cse134-hw6/">
-            <img src="/cse134-hw6/assets/nt.png" alt="Home" width="48" height="48">
-        </a>
-        <ul>
-            <li><a href="/cse134-hw6/projects/">Projects</a></li>
-            <li><a href="/cse134-hw6/experiments/" aria-current="page">Experiments</a></li>
-            <li><a href="/cse134-hw6/about/">About Me</a></li>
-            <li><a href="/cse134-hw6/contact/">Contact Me</a></li>
-        </ul>
-    </nav>
-</header>
-
+        <header>
+            <nav>
+                <a href="/cse134-hw6/">
+                    <img src="/cse134-hw6/assets/nt.png" alt="Home" width="48" height="48">
+                </a>
+                <ul>
+                    <li><a href="/cse134-hw6/destinations/">Destinations</a></li>
+                    <li><a href="/cse134-hw6/experiments/" aria-current="page">Experiments</a></li>
+                    <li><a href="/cse134-hw6/about/">About Me</a></li>
+                    <li><a href="/cse134-hw6/contact/">Contact Me</a></li>
+                </ul>
+            </nav>
+        </header>
 
         <main>
             <noscript>
                 <p>This site's content and navigation work without JavaScript.</p>
             </noscript>
 
-            <!-- Each page's own content gets dropped in here. -->
+            <h1>Web Experiments</h1>
             
-<h1>Web Experiments</h1>
-
-<h2>Contact Form With JS</h2>
-
-<form action="https://httpbin.org/post" method="post">
-    <fieldset>
-        <legend>Send me a Message</legend>
-
-        <p>All fields are required.</p>
-        <p>Names can be up to 100 characters, and
-        comments must be (10 - 1,000) characters.</p>
-        <p>A solid green outline means the input is valid. A red dashed outline means it needs fixing.</p>
-
-        <form-field>
-            <label for="name">Name (Required)</label><br>
-            <input id="name" type="text" name="name" autocomplete="name" minlength="1" maxlength="100" required aria-describedby="name-error-area">
-            <div id="name-error-area" aria-live="polite"></div>
-            <br>
-        </form-field>
-
-        <form-field>
-            <label for="email">Email (Required)</label><br>
-            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error-area">
-            <div id="email-error-area" aria-live="polite"></div>
-            <br>
-        </form-field>
-
-        <form-field>
-            <label for="comments">Comments (Required)</label><br>
-            <textarea id="comments" name="comments" rows="5" minlength="10" maxlength="1000" required aria-describedby="char-count-area comments-error-area"></textarea>
-            <div id="char-count-area" hidden></div>
-            <div id="comments-error-area" aria-live="polite"></div>
-            <br>
-        </form-field>
-
-        <input type="hidden" name="possible_bot" value="true"/>
-
-        <button type="submit">Send</button>
-
-        <input type="hidden" name="form-errors" id="form-errors">
-
-    </fieldset>
-</form>
-
-<section id="dog-section">
-    <div class="section-header">
-        <h2>Random Dog Generator (Part 2 With API)</h2>
-        <button hidden>Collapse</button>
-    </div>
-    <random-dog-generator placeholder="/cse134-hw6/assets/dog.gif"></random-dog-generator>
-    <noscript><p>Enable JavaScript to load live data for this widget.</p></noscript>
-</section>
-
+            <h2>Contact Form With JS</h2>
+            
+            <form action="https://httpbin.org/post" method="post">
+                <fieldset>
+                    <legend>Send me a Message</legend>
+            
+                    <p>All fields are required.</p>
+                    <p>Names can be up to 100 characters, and
+                    comments must be (10 - 1,000) characters.</p>
+                    <p>A solid green outline means the input is valid. A red dashed outline means it needs fixing.</p>
+            
+                    <form-field>
+                        <label for="name">Name (Required)</label><br>
+                        <input id="name" type="text" name="name" autocomplete="name" minlength="1" maxlength="100" required aria-describedby="name-error-area">
+                        <div id="name-error-area" aria-live="polite"></div>
+                        <br>
+                    </form-field>
+            
+                    <form-field>
+                        <label for="email">Email (Required)</label><br>
+                        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error-area">
+                        <div id="email-error-area" aria-live="polite"></div>
+                        <br>
+                    </form-field>
+            
+                    <form-field>
+                        <label for="comments">Comments (Required)</label><br>
+                        <textarea id="comments" name="comments" rows="5" minlength="10" maxlength="1000" required aria-describedby="char-count-area comments-error-area"></textarea>
+                        <div id="char-count-area" hidden></div>
+                        <div id="comments-error-area" aria-live="polite"></div>
+                        <br>
+                    </form-field>
+            
+                    <input type="hidden" name="possible_bot" value="true"/>
+            
+                    <button type="submit">Send</button>
+            
+                    <input type="hidden" name="form-errors" id="form-errors">
+            
+                </fieldset>
+            </form>
+            
+            <section id="dog-section">
+                <div class="section-header">
+                    <h2>Random Dog Generator (Part 2 With API)</h2>
+                    <button hidden>Collapse</button>
+                </div>
+                <random-dog-generator placeholder="/cse134-hw6/assets/dog.gif"></random-dog-generator>
+                <noscript><p>Enable JavaScript to load live data for this widget.</p></noscript>
+            </section>
         </main>
 
-        <!-- Site footer, shared by every page through base.njk.
-     theme.js finds #theme-toggle and unhides it. -->
-<footer>
-    <footer-text>
-        <p>Website made by Noah Terrell</p>
-        <p>nterrell@ucsd.edu</p>
-    </footer-text>
+        <footer>
+            <footer-text>
+                <p>Website made by Noah Terrell</p>
+                <p>nterrell@ucsd.edu</p>
+            </footer-text>
 
-    <button type="button" id="theme-toggle" hidden>Dark theme</button>
-</footer>
+            <button type="button" id="theme-toggle" hidden>Dark theme</button>
+        </footer>
 
     </body>
 </html>

@@ -1,0 +1,18 @@
+{
+  "name": "cse134-hw6-portfolio",
+  "version": "1.0.0",
+  "description": "Noah Terrell's portfolio, built with Eleventy for CSE 134B HW6.",
+  "private": true,
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "preview": "eleventy --serve"
+  },
+  "keywords": [],
+  "author": "Noah Terrell",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

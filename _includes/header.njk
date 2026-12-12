@@ -1,0 +1,13 @@
+        <header>
+            <nav>
+                <a href="{{ '/' | url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>
+                    <img src="{{ '/assets/nt.png' | url }}" alt="Home" width="48" height="48">
+                </a>
+                <ul>
+                    <li><a href="{{ '/destinations/' | url }}"{% if page.url.startsWith("/destinations/") %} aria-current="page"{% endif %}>Destinations</a></li>
+                    <li><a href="{{ '/experiments/' | url }}"{% if page.url == "/experiments/" %} aria-current="page"{% endif %}>Experiments</a></li>
+                    <li><a href="{{ '/about/' | url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About Me</a></li>
+                    <li><a href="{{ '/contact/' | url }}"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact Me</a></li>
+                </ul>
+            </nav>
+        </header>
