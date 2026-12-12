@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- "title" comes from each page's front matter. -->
+        <title>Contact Me | Noah's Website</title>
+
+        <!-- The "url" filter adds the pathPrefix from eleventy.config.js,
+             so these work locally and in the /cse134-hw6/ subfolder. -->
+        <link rel="icon" href="/cse134-hw6/assets/favicon.ico"/>
+        <link rel="stylesheet" href="/cse134-hw6/style.css"/>
+        <script src="/cse134-hw6/theme.js"></script>
+
+        <!-- Pages that need extra scripts list them in their front matter. -->
+        
+    </head>
+    <body>
+        <!-- Site header and navigation, shared by every page through base.njk.
+     Adding a link here adds it to all pages on the next build.
+
+     page.url does NOT include the pathPrefix, so the comparisons below
+     stay as plain "/about/" even though the links get the prefix added. -->
+<header>
+    <nav>
+        <a href="/cse134-hw6/">
+            <img src="/cse134-hw6/assets/nt.png" alt="Home" width="48" height="48">
+        </a>
+        <ul>
+            <li><a href="/cse134-hw6/projects/">Projects</a></li>
+            <li><a href="/cse134-hw6/experiments/">Experiments</a></li>
+            <li><a href="/cse134-hw6/about/">About Me</a></li>
+            <li><a href="/cse134-hw6/contact/" aria-current="page">Contact Me</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+        <main>
+            <noscript>
+                <p>This site's content and navigation work without JavaScript.</p>
+            </noscript>
+
+            <!-- Each page's own content gets dropped in here. -->
+            
+<section>
+    <h1>Get in Touch</h1>
+
+    <p>Based in San Diego, CA<br>Open to remote opportunities</p>
+
+    <h2>Links</h2>
+    <ul>
+        <!-- links are not implemented yet -->
+        <li>Github</li>
+        <li>Email</li>
+        <li>Linkedin</li>
+    </ul>
+</section>
+
+<h2>Contact Form</h2>
+<form action="" method="post">
+    <fieldset>
+        <legend>Contact me</legend>
+        <p><strong>All fields are required.</strong></p>
+        <p>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </p>
+        <p>
+            <label for="email">email:</label>
+            <input type="email" id="email" name="email" required>
+        </p>
+
+        <p>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="3" cols="35" required></textarea>
+        </p>
+
+        <button type="submit">Send</button>
+    </fieldset>
+</form>
+
+        </main>
+
+        <!-- Site footer, shared by every page through base.njk.
+     theme.js finds #theme-toggle and unhides it. -->
+<footer>
+    <footer-text>
+        <p>Website made by Noah Terrell</p>
+        <p>nterrell@ucsd.edu</p>
+    </footer-text>
+
+    <button type="button" id="theme-toggle" hidden>Dark theme</button>
+</footer>
+
+    </body>
+</html>
